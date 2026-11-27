@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schenkel Design | Design Digital</title>
+<meta name="description" content="Schenkel Design - Artes digitais, cardápios, panfletos, posts e criação de sites.">
+<style>
+:root {
+  --red: #e32232;
+  --black: #090909;
+  --white: #f5f5f5;
+  --gray: #aaa;
+  --panel: #151515;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,8,8,.96);
+  border-bottom: 1px solid #292929;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.logo { font-size: 21px; font-weight: 900; letter-spacing: 2px; }
+.logo span { color: var(--red); }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { color: #ddd; font-size: 13px; }
+nav a:hover { color: var(--red); }
+.hero {
+  min-height: 580px;
+  padding: 90px 8%;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 40%, rgba(227,34,50,.22), transparent 45%),
+    linear-gradient(120deg, #090909 55%, #22090d);
+  border-bottom: 1px solid #292929;
+}
+.hero-content { max-width: 760px; }
+.tag {
+  display: inline-block;
+  color: var(--red);
+  border: 1px solid var(--red);
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+h1 {
+  font-size: clamp(42px, 8vw, 82px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+h1 span { color: var(--red); }
+.hero p {
+  color: #c8c8c8;
+  max-width: 570px;
+  margin: 24px 0;
+  font-size: 17px;
+}
+.btn {
+  display: inline-block;
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: white;
+  padding: 13px 22px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: .2s;
+}
+.btn:hover { background: #b81625; }
+.btn.outline { background: transparent; margin-left: 8px; }
+section { padding: 75px 8%; }
+.section-title { margin-bottom: 32px; }
+.section-title small {
+  color: var(--red);
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+h2 { font-size: clamp(28px, 4vw, 42px); margin-top: 7px; }
+.section-intro { color: var(--gray); max-width: 650px; margin-top: 10px; }
+.services, .prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid #292929;
+  padding: 25px;
+  border-radius: 5px;
+  transition: .2s;
+}
+.card:hover { border-color: var(--red); transform: translateY(-3px); }
+.card .number { color: var(--red); font-size: 13px; font-weight: bold; }
+.card h3 { margin: 12px 0 8px; font-size: 20px; }
+.card p { color: var(--gray); font-size: 14px; }
+.price { color: var(--red); font-size: 25px; font-weight: 900; margin: 12px 0; }
+.order-section { background: #101010; }
+.order-box {
+  max-width: 720px;
+  padding: 30px;
+  background: var(--panel);
+  border: 1px solid #333;
+  border-radius: 5px;
+}
+label { display: block; font-size: 14px; margin: 17px 0 7px; }
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  background: #090909;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 3px;
+}
+textarea { min-height: 110px; resize: vertical; }
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--red);
+  border-color: var(--red);
+}
+.note { color: var(--gray); font-size: 12px; margin-top: 9px; }
+#result {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: #090909;
+  border: 1px solid var(--red);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.about {
+  background: linear-gradient(120deg, #171717, #090909);
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+}
+.about p { color: #ccc; max-width: 750px; margin-top: 15px; }
+.contact-box {
+  padding: 30px;
+  background: #171717;
+  border-left: 4px solid var(--red);
+}
+footer {
+  padding: 30px 8%;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+  border-top: 1px solid #292929;
+}
+footer strong { color: white; }
+@media(max-width:650px) {
+  header { flex-direction: column; }
+  nav { justify-content: center; gap: 13px; }
+  .hero { min-height: 470px; padding-top: 65px; padding-bottom: 65px; }
+  .btn.outline { margin: 10px 0 0; }
+  section { padding: 55px 6%; }
+  .order-box { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#inicio">SCHENKEL <span>DESIGN</span></a>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#precos">Preços</a>
+    <a href="#pedido">Fazer pedido</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="tag">DESIGN DIGITAL & COMUNICAÇÃO VISUAL</div>
+    <h1>SCHENKEL<br><span>DESIGN.</span></h1>
+    <p>
+      Transformamos suas ideias em artes digitais.
+      Criamos designs para empresas, lojas, marcas
+      e criadores de conteúdo.
+    </p>
+    <a class="btn" href="#servicos">CONHECER SERVIÇOS</a>
+    <a class="btn outline" href="#pedido">FAZER UM PEDIDO</a>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="section-title">
+    <small>O QUE FAZEMOS</small>
+    <h2>Nossos serviços</h2>
+    <p class="section-intro">Soluções visuais para destacar seu negócio no ambiente digital.</p>
+  </div>
+  <div class="services">
+    <article class="card">
+      <span class="number">01 / SOCIAL MEDIA</span>
+      <h3>Posts para Instagram</h3>
+      <p>Artes para divulgar produtos, promoções, novidades e serviços.</p>
+    </article>
+    <article class="card">
+      <span class="number">02 / PUBLICIDADE</span>
+      <h3>Panfletos e flyers</h3>
+      <p>Materiais digitais para divulgar sua empresa e suas ofertas.</p>
+    </article>
+    <article class="card">
+      <span class="number">03 / IDENTIDADE</span>
+      <h3>Cardápios digitais</h3>
+      <p>Apresentação organizada de produtos, opções e preços.</p>
+    </article>
+    <article class="card">
+      <span class="number">04 / YOUTUBE</span>
+      <h3>Capas e banners</h3>
+      <p>Artes para canais, vídeos e redes sociais.</p>
+    </article>
+    <article class="card">
+      <span class="number">05 / DESIGN</span>
+      <h3>Banners digitais</h3>
+      <p>Peças visuais para divulgação de marcas e campanhas.</p>
+    </article>
+    <article class="card">
+      <span class="number">06 / WEB</span>
+      <h3>Criação de sites</h3>
+      <p>Sites de apresentação para empresas e profissionais. Projeto sob orçamento.</p>
+    </article>
+  </div>
+</section>
+
+<section id="precos">
+  <div class="section-title">
+    <small>INVESTIMENTO</small>
+    <h2>Tabela de preços</h2>
+    <p class="section-intro">Valores iniciais de referência. Serviços personalizados podem ter orçamento próprio.</p>
+  </div>
+  <div class="prices">
+    <article class="card">
+      <h3>Post para Instagram</h3>
+      <div class="price">R$ 15</div>
+      <p>Uma arte digital personalizada.</p>
+    </article>
+    <article class="card">
+      <h3>Panfleto digital</h3>
+      <div class="price">R$ 25</div>
+      <p>Uma peça promocional digital.</p>
+    </article>
+    <article class="card">
+      <h3>Capa para YouTube</h3>
+      <div class="price">R$ 25</div>
+      <p>Uma capa personalizada.</p>
+    </article>
+    <article class="card">
+      <h3>Cardápio digital</h3>
+      <div class="price">R$ 35</div>
+      <p>Modelo simples com informações fornecidas pelo cliente.</p>
+    </article>
+    <article class="card">
+      <h3>Banner digital</h3>
+      <div class="price">R$ 30</div>
+      <p>Uma arte para divulgação.</p>
+    </article>
+    <article class="card">
+      <h3>Pacote com 5 posts</h3>
+      <div class="price">R$ 60</div>
+      <p>Cinco artes para redes sociais.</p>
+    </article>
+    <article class="card">
+      <h3>Pacote com 10 posts</h3>
+      <div class="price">R$ 110</div>
+      <p>Dez artes para redes sociais.</p>
+    </article>
+    <article class="card">
+      <h3>Criação de site</h3>
+      <div class="price">Sob consulta</div>
+      <p>Valor definido conforme as páginas e funcionalidades.</p>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="section-title">
+    <small>QUEM SOMOS</small>
+    <h2>Sobre a Schenkel Design</h2>
+  </div>
+  <p>
+    A Schenkel Design é uma marca de criação de artes digitais
+    e comunicação visual. Nosso objetivo é desenvolver materiais
+    criativos, organizados e personalizados para apresentar
+    empresas, produtos e serviços.
+  </p>
+  <p>
+    Trabalhamos com dedicação, atenção aos detalhes e foco
+    na identidade visual de cada projeto.
+  </p>
+</section>
+
+<section class="order-section" id="pedido">
+  <div class="section-title">
+    <small>VAMOS CRIAR?</small>
+    <h2>Faça seu pedido</h2>
+    <p class="section-intro">Preencha as informações abaixo para preparar sua solicitação.</p>
+  </div>
+
+  <div class="order-box">
+    <form id="orderForm">
+      <label for="name">Seu nome *</label>
+      <input id="name" required maxlength="80" placeholder="Digite seu nome">
+
+      <label for="contact">Seu Instagram ou e-mail para contato *</label>
+      <input id="contact" required maxlength="120" placeholder="@seuinstagram ou seuemail">
+
+      <label for="company">Nome da sua empresa (opcional)</label>
+      <input id="company" maxlength="100" placeholder="Nome da empresa">
+
+      <label for="service">Escolha o serviço *</label>
+      <select id="service" required>
+        <option value="">Selecione um serviço</option>
+        <option value="Post para Instagram" data-price="15">Post para Instagram — R$ 15</option>
+        <option value="Panfleto digital" data-price="25">Panfleto digital — R$ 25</option>
+        <option value="Capa para YouTube" data-price="25">Capa para YouTube — R$ 25</option>
+        <option value="Cardápio digital" data-price="35">Cardápio digital — R$ 35</option>
+        <option value="Banner digital" data-price="30">Banner digital — R$ 30</option>
+        <option value="Pacote com 5 posts" data-price="60">Pacote com 5 posts — R$ 60</option>
+        <option value="Pacote com 10 posts" data-price="110">Pacote com 10 posts — R$ 110</option>
+        <option value="Criação de site" data-price="0">Criação de site — orçamento</option>
+      </select>
+
+      <label for="details">Conte o que você precisa *</label>
+      <textarea id="details" required maxlength="1200"
+        placeholder="Explique como gostaria que fosse sua arte, cores, textos e outras informações importantes."></textarea>
+
+      <p class="note">Não informe senhas, dados bancários ou documentos pessoais.</p>
+      <br>
+      <button class="btn" type="submit">PREPARAR MEU PEDIDO</button>
+    </form>
+
+    <div id="result" aria-live="polite">
+      <h3>Resumo do seu pedido</h3>
+      <p id="summary"></p>
+      <br>
+      <button type="button" class="btn" id="copyBtn">COPIAR PEDIDO</button>
+      <p class="note">Este é um pedido de orçamento, ainda não é uma confirmação de compra ou pagamento.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="section-title">
+    <small>FALE CONOSCO</small>
+    <h2>Vamos trabalhar juntos?</h2>
+  </div>
+  <div class="contact-box">
+    <p>Tem um projeto em mente? Entre em contato pelo nosso Instagram.</p>
+    <br>
+    <a class="btn" href="https://www.instagram.com/gabriel_schenkel051/"
+       target="_blank" rel="noopener">INSTAGRAM @GABRIEL_SCHENKEL051</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>SCHENKEL DESIGN</strong><br>
+  Sua ideia. Nossa criação.<br>
+  © <span id="year"></span> Schenkel Design. Todos os direitos reservados.
+</footer>
+
+<script>
+const form = document.getElementById("orderForm");
+const service = document.getElementById("service");
+const result = document.getElementById("result");
+const summary = document.getElementById("summary");
+const copyBtn = document.getElementById("copyBtn");
+
+let orderText = "";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const option = service.options[service.selectedIndex];
+  const price = Number(option.dataset.price || 0);
+  const name = document.getElementById("name").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const company = document.getElementById("company").value.trim();
+  const details = document.getElementById("details").value.trim();
+
+  if (!name || !contact || !service.value || !details) {
+    alert("Preencha todos os campos obrigatórios.");
+    return;
+  }
+
+  const priceText = price > 0
+    ? "R$ " + price.toFixed(2).replace(".", ",")
+    : "Orçamento personalizado";
+
+  orderText =
+`PEDIDO — SCHENKEL DESIGN
+
+Nome: ${name}
+Contato: ${contact}
+Empresa: ${company || "Não informado"}
+Serviço: ${service.value}
+Preço de referência: ${priceText}
+
+Detalhes do pedido:
+${details}
+
+Instagram da empresa:
+@gabriel_schenkel051
+
+Este pedido aguarda confirmação de orçamento e pagamento.`;
+
+  summary.textContent = orderText;
+  result.style.display = "block";
+  result.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+copyBtn.addEventListener("click", async function() {
+  try {
+    await navigator.clipboard.writeText(orderText);
+    copyBtn.textContent = "PEDIDO COPIADO!";
+  } catch (error) {
+    window.prompt("Copie o texto do pedido:", orderText);
+  }
+});
+</script>
+</body>
+</html>
